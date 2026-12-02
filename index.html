@@ -1,44 +1,228 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffe4ef">
 
-    <title>Grade Calculator</title>
+    <title>For bubu 💗</title>
 
-    <!-- Connect CSS -->
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <div class="container">
+    <main class="birthday-app">
 
-        <h1>Grade Calculator</h1>
+        <!-- 01 LOVE LETTER -->
+        <section id="letter" class="page active">
 
-        <p>Enter your score (0 - 100)</p>
+            <div class="decoration">🎀 🐰 💗</div>
 
-        <input
-            type="number"
-            id="score"
-            placeholder="Enter your score"
-            min="0"
-            max="100"
-        >
+            <h1>Dear bubu 💗</h1>
+            <p>A little surprise for you...</p>
 
-        <br>
+            
+            <!-- Envelope -->
 
-        <button onclick="checkGrade()">CHECK GRADE</button>
+            <div class="envelope" id="envelope"
+                onclick="envelopeHearts()">
+                💌
+            </div>
 
-        <button class="clear-btn" onclick="clearGrade()">CLEAR</button>
+            <h2>Someone has a secret for you!</h2>
 
-        <div id="result"></div>
+            <button onclick="openLetter()">
+                Open my letter 💌
+            </button>
 
-    </div>
 
-    <!-- Connect JavaScript -->
-    <script src="script.js"></script>
+            <!-- Letter Popup -->
+
+            <div id="letter-modal" class="letter-modal"
+                onclick="closeLetterOutside(event)">
+
+                <div class="letter-popup">
+
+                    <button class="close-letter"
+                            onclick="closeLetter()">
+                        ✕
+                    </button>
+
+                    <div class="letter-decoration">💗 💌 💗</div>
+
+                    <h2>To my favorite girl ❤️</h2>
+
+                    <p>
+                        Happy Birthday, bubu!
+                        <br><br>
+                        今天是属于你的特别日子。
+                        希望你每天都开心，每天都被爱包围。
+                        <br><br>
+                        最重要的是，未来的每一个生日，
+                        我都希望能够陪在你身边。
+                        <br><br>
+                        I love you, bubu. 💗
+                    </p>
+
+                    <div class="letter-decoration">
+                        🧸 🌷 🐰
+                    </div>
+
+                    <button onclick="closeLetter(); nextPage('quiz')">
+                        Next surprise ➜ 💕
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- 02 LOVE QUIZ -->
+        <section id="quiz" class="page">
+
+            <div class="decoration">🐻 💕 🐰</div>
+
+            <h1>Love Quiz 💗</h1>
+
+            <p>今天谁是世界上最可爱的女孩子？</p>
+
+            <button onclick="quizAnswer('correct')">
+                A. 当然是我！ 💗
+            </button>
+
+            <button onclick="quizAnswer('wrong')">
+                B. 不是我 🙄
+            </button>
+
+            <p id="quiz-result"></p>
+
+            <button id="quiz-next"
+                onclick="nextPage('memory')" hidden>
+                Okay, next! ➜
+            </button>
+
+        </section>
+
+
+        <!-- 03 OUR MEMORIES -->
+        <section id="memory" class="page">
+
+            <div class="decoration">📸 💗 🌷</div>
+
+            <h1>Our Memories</h1>
+
+            <p>Every moment with you is special.</p>
+
+            <div class="photo-grid">
+
+                <div class="photo-card">
+                    <img src="images/photo1.jpg"
+                         alt="Our memory 1">
+                    <p>Our first memory ❤️</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="images/photo2.jpg"
+                         alt="Our memory 2">
+                    <p>My favorite person 💗</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="images/photo3.jpg"
+                         alt="Our memory 3">
+                    <p>Forever together 🐰</p>
+                </div>
+
+            </div>
+
+            <button onclick="nextPage('gift')">
+                Next surprise ➜
+            </button>
+
+        </section>
+
+
+        <!-- 04 BOYFRIEND COUPONS -->
+        <section id="gift" class="page">
+
+            <div class="decoration">🎁 🧸 💝</div>
+
+            <h1>Boyfriend Coupons</h1>
+
+            <p>Congratulations! You unlocked some gifts.</p>
+
+            <div class="coupon" onclick="redeem('hug')">
+                🧸 One Big Hug
+                <small>无限抱抱</small>
+            </div>
+
+            <div class="coupon" onclick="redeem('kiss')">
+                💋 One Kiss
+                <small>亲亲一次（可以续杯）</small>
+            </div>
+
+            <div class="coupon" onclick="redeem('date')">
+                🍰 Date Night
+                <small>男朋友请客一次</small>
+            </div>
+
+            <div class="coupon" onclick="redeem('forever')">
+                💗 Unlimited Love
+                <small>永久有效，不能退款</small>
+            </div>
+
+            <p id="gift-result"></p>
+
+            <button onclick="nextPage('final')">
+                Claim final surprise ➜
+            </button>
+
+        </section>
+
+
+        <!-- 05 BIRTHDAY FINALE -->
+        <section id="final" class="page">
+
+            <div class="decoration">🎉 💗 🐰</div>
+
+            <h1>Happy Birthday, bubu!</h1>
+
+            <h2>04.12.2026 🎂</h2>
+
+            <div class="cake" id="cake">
+                🎂
+            </div>
+
+            <p>Make a wish, my princess.</p>
+
+            <button onclick="blowCandles()">
+                Blow the candles 🕯️
+            </button>
+
+            <div id="final-message" hidden>
+                <h2>❤️ I LOVE YOU ❤️</h2>
+
+                <p>
+                    谢谢你出现在我的生命里。
+                    <br><br>
+                    希望你永远做那个快乐的小女孩。
+                    <br>
+                    不开心的时候有我，
+                    开心的时候也有我。
+                    <br><br>
+                    Happy Birthday, my bubu! 💗
+                </p>
+            </div>
+
+        </section>
+
+    </main>
 
 </body>
 </html>
