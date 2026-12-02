@@ -4,44 +4,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First App</title>
+    <title>Grade Calculator</title>
 
     <style>
         body {
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             text-align: center;
-            padding-top: 100px;
+            padding: 60px 20px;
             background: #f5f5f5;
         }
 
+        .container {
+            background: white;
+            max-width: 350px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 85%;
+            padding: 12px;
+            font-size: 18px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
         button {
-            padding: 15px 40px;
-            font-size: 20px;
+            padding: 14px 25px;
+            font-size: 16px;
             background: purple;
             color: white;
             border: none;
-            border-radius: 10px;
+            border-radius: 8px;
+            cursor: pointer;
         }
 
-        #message {
-            font-size: 30px;
-            margin-top: 30px;
+        button:hover {
+            background: #5e1680;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .grade-A {
+            color: green;
+        }
+
+        .grade-B {
+            color: blue;
+        }
+
+        .grade-C {
+            color: red;
         }
     </style>
 </head>
 
 <body>
 
-    <h1>My First App</h1>
+    <div class="container">
 
-    <button onclick="showMessage()">CLICK</button>
+        <h1>Grade Calculator</h1>
 
-    <p id="message"></p>
+        <p>Enter your score (0 - 100)</p>
+
+        <input
+            type="number"
+            id="score"
+            placeholder="Enter your score"
+            min="0"
+            max="100"
+            step="1"
+        >
+
+        <br>
+
+        <button onclick="checkGrade()">
+            CHECK GRADE
+        </button>
+
+        <div id="result"></div>
+
+    </div>
 
     <script>
-        function showMessage() {
-            document.getElementById("message").innerText = "Hello World!";
+
+        function checkGrade() {
+
+            let score = document.getElementById("score").value;
+            let result = document.getElementById("result");
+
+            if (score.trim() === "" ||
+                !Number.isInteger(Number(score)) ||
+                Number(score) < 0 ||
+                Number(score) > 100) {
+
+                result.className = "";
+                result.style.color = "red";
+                result.innerText =
+                    "Please enter a valid score (0-100)";
+                return;
+            }
+
+            score = Number(score);
+
+            let grade;
+
+            if (score >= 80) {
+                grade = "A";
+            } else if (score >= 50) {
+                grade = "B";
+            } else {
+                grade = "C";
+            }
+
+            result.className = "grade-" + grade;
+
+            result.innerText =
+                "Your Grade: " + grade;
         }
+
     </script>
 
 </body>
