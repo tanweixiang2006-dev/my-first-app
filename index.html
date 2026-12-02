@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding-top: 100px;
+            background: #f5f5f5;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            background: purple;
+            color: white;
+            border: none;
+            border-radius: 10px;
+        }
+
+        #message {
+            font-size: 30px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My First App</h1>
+
+    <button onclick="showMessage()">CLICK</button>
+
+    <p id="message"></p>
+
+    <script>
+        function showMessage() {
+            document.getElementById("message").innerText = "Hello World!";
+        }
+    </script>
+
+</body>
+</html>
