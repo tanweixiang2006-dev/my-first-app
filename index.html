@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grade Calculator</title>
+    <title>My Grade Calculator</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
             text-align: center;
             padding: 60px 20px;
-            background: #f5f5f5;
+            background: #f0eaff;
         }
 
         .container {
@@ -34,6 +34,7 @@
 
         button {
             padding: 14px 25px;
+            margin: 5px;
             font-size: 16px;
             background: purple;
             color: white;
@@ -42,8 +43,8 @@
             cursor: pointer;
         }
 
-        button:hover {
-            background: #5e1680;
+        .clear-btn {
+            background: #555;
         }
 
         #result {
@@ -89,6 +90,10 @@
             CHECK GRADE
         </button>
 
+        <button class="clear-btn" onclick="clearGrade()">
+            CLEAR
+        </button>
+
         <div id="result"></div>
 
     </div>
@@ -100,11 +105,12 @@
             let score = document.getElementById("score").value;
             let result = document.getElementById("result");
 
-            if (score.trim() === "" ||
+            if (
+                score.trim() === "" ||
                 !Number.isInteger(Number(score)) ||
                 Number(score) < 0 ||
-                Number(score) > 100) {
-
+                Number(score) > 100
+            ) {
                 result.className = "";
                 result.style.color = "red";
                 result.innerText =
@@ -124,10 +130,18 @@
                 grade = "C";
             }
 
+            result.style.color = "";
             result.className = "grade-" + grade;
 
-            result.innerText =
-                "Your Grade: " + grade;
+            result.innerText = "Your Grade: " + grade;
+        }
+
+        function clearGrade() {
+
+            document.getElementById("score").value = "";
+
+            document.getElementById("result").innerText = "";
+
         }
 
     </script>
