@@ -39,7 +39,40 @@
             </button>
 
 
-            
+            <!-- Letter Popup -->
+
+            <div id="letter-modal" class="letter-modal"
+                onclick="closeLetterOutside(event)">
+
+                <div class="letter-popup">
+
+                    <div class="letter-decoration">💗 💌 💗</div>
+
+                    <h2>To my favorite girl ❤️</h2>
+
+                    <p>
+                        Happy Birthday, bubu!
+                        <br><br>
+                        今天是属于你的特别日子。
+                        希望你每天都开心，每天都被爱包围。
+                        <br><br>
+                        最重要的是，未来的每一个生日，
+                        我都希望能够陪在你身边。
+                        <br><br>
+                        I love you, bubu. 💗
+                    </p>
+
+                    <div class="letter-decoration">
+                        🧸 🌷 🐰
+                    </div>
+
+                    <button onclick="closeLetter(); nextPage('quiz')">
+                        Next surprise ➜ 💕
+                    </button>
+
+                </div>
+
+            </div>
 
 
         </section>
@@ -185,44 +218,6 @@
         </section>
 
     </main>
-
-<!-- Letter Popup: Outside Main -->
-
-<div id="letter-modal"
-     class="letter-modal"
-     onclick="closeLetterOutside(event)">
-
-    <div class="letter-popup">
-
-        <div class="letter-decoration">💗 💌 💗</div>
-
-        <h2>To my favorite girl ❤️</h2>
-
-        <p>
-            Happy Birthday, bubu!
-            <br><br>
-            今天是属于你的特别日子。
-            希望你每天都开心，每天都被爱包围。
-            <br><br>
-            最重要的是，未来的每一个生日，
-            我都希望能够陪在你身边。
-            <br><br>
-            I love you, bubu. 💗
-        </p>
-
-        <div class="letter-decoration">
-            🧸 🌷 🐰
-        </div>
-
-        <button onclick="closeLetter(); nextPage('quiz')">
-            Next surprise ➜ 💕
-        </button>
-
-    </div>
-
-</div>
-</body>
-</html>
 
 </body>
 </html>
