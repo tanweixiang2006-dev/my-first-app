@@ -4,67 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Grade Calculator</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 60px 20px;
-            background: #f0eaff;
-        }
+    <title>Grade Calculator</title>
 
-        .container {
-            background: white;
-            max-width: 350px;
-            margin: auto;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        input {
-            width: 85%;
-            padding: 12px;
-            font-size: 18px;
-            margin: 15px 0;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-        }
-
-        button {
-            padding: 14px 25px;
-            margin: 5px;
-            font-size: 16px;
-            background: purple;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .clear-btn {
-            background: #555;
-        }
-
-        #result {
-            margin-top: 25px;
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .grade-A {
-            color: green;
-        }
-
-        .grade-B {
-            color: blue;
-        }
-
-        .grade-C {
-            color: red;
-        }
-    </style>
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -81,70 +25,20 @@
             placeholder="Enter your score"
             min="0"
             max="100"
-            step="1"
         >
 
         <br>
 
-        <button onclick="checkGrade()">
-            CHECK GRADE
-        </button>
+        <button onclick="checkGrade()">CHECK GRADE</button>
 
-        <button class="clear-btn" onclick="clearGrade()">
-            CLEAR
-        </button>
+        <button class="clear-btn" onclick="clearGrade()">CLEAR</button>
 
         <div id="result"></div>
 
     </div>
 
-    <script>
-
-        function checkGrade() {
-
-            let score = document.getElementById("score").value;
-            let result = document.getElementById("result");
-
-            if (
-                score.trim() === "" ||
-                !Number.isInteger(Number(score)) ||
-                Number(score) < 0 ||
-                Number(score) > 100
-            ) {
-                result.className = "";
-                result.style.color = "red";
-                result.innerText =
-                    "Please enter a valid score (0-100)";
-                return;
-            }
-
-            score = Number(score);
-
-            let grade;
-
-            if (score >= 80) {
-                grade = "A";
-            } else if (score >= 50) {
-                grade = "B";
-            } else {
-                grade = "C";
-            }
-
-            result.style.color = "";
-            result.className = "grade-" + grade;
-
-            result.innerText = "Your Grade: " + grade;
-        }
-
-        function clearGrade() {
-
-            document.getElementById("score").value = "";
-
-            document.getElementById("result").innerText = "";
-
-        }
-
-    </script>
+    <!-- Connect JavaScript -->
+    <script src="script.js"></script>
 
 </body>
 </html>
