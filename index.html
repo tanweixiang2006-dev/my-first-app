@@ -78,6 +78,7 @@
         </section>
 
 
+        
         <!-- 02 LOVE QUIZ -->
         <section id="quiz" class="page">
 
@@ -85,24 +86,150 @@
 
             <h1>Love Quiz 💗</h1>
 
-            <p>今天谁是世界上最可爱的女孩子？</p>
+            <p>Let's see how much you love your boyfriend!</p>
 
-            <button onclick="quizAnswer('correct')">
-                A. 当然是我！ 💗
-            </button>
+            <!-- QUESTION 1 -->
+            <div class="quiz-card">
 
-            <button onclick="quizAnswer('wrong')">
-                B. 不是我 🙄
-            </button>
+                <h2>Q1. Who is the cutest person? 🥺</h2>
 
-            <p id="quiz-result"></p>
+                <button onclick="quizAnswer('correct')">
+                    A. 当然是我！ 💗
+                </button>
 
-            <button id="quiz-next"
-                onclick="nextPage('memory')" hidden>
-                Okay, next! ➜
-            </button>
+                <button id="not-me-btn"
+                        class="quiz-wrong-btn"
+                        onclick="quizAnswer('wrong')">
+                    B. 不是我 🙄
+                </button>
+
+                <p id="quiz-result"></p>
+
+            </div>
+
+
+            <!-- QUESTION 2 -->
+            <div class="quiz-card" id="love-question" hidden>
+
+                <h2>Q2. Do you love me? 💕</h2>
+
+                <button onclick="loveAnswer('yes')">
+                    A. 当然爱你！😘
+                </button>
+
+                <button id="no-love-btn"
+                        class="quiz-wrong-btn"
+                        onclick="loveAnswer('no')">
+                    B. 不爱你 😈
+                </button>
+
+                <p id="love-result"></p>
+
+            </div>
+
+
+            <!-- QUESTION 3 -->
+            <div class="quiz-card" id="love-q3" hidden>
+                <h2>Q3. 如果可以和男朋友去任何地方，你想去哪里？🌷</h2>
+
+                <button onclick="answerQ3('A')">A. 海边看日落 🌅</button>
+                <button onclick="answerQ3('B')">B. 一起去旅行 ✈️</button>
+                <button onclick="answerQ3('C')">C. 只要有你，哪里都可以 ❤️</button>
+
+                <p id="q3-result"></p>
+            </div>
+
+
+            <!-- QUESTION 4 -->
+            <div class="quiz-card" id="love-q4" hidden>
+                <h2>Q4. 如果未来我们一起生活，你最期待什么？🏡</h2>
+
+                <button onclick="answerQ4('A')">A. 每天一起吃饭 🍜</button>
+                <button onclick="answerQ4('B')">B. 每天抱抱和亲亲 💋</button>
+                <button onclick="answerQ4('C')">C. 每天醒来都看到你 🥺</button>
+
+                <p id="q4-result"></p>
+            </div>
+
+
+            <!-- QUESTION 5 -->
+            <div class="quiz-card" id="love-q5" hidden>
+                <h2>Q5. 你觉得男朋友最可爱的地方是什么？🧸</h2>
+
+                <button onclick="answerQ5('A')">A. 笑起来的时候 😆</button>
+                <button onclick="answerQ5('B')">B. 对你撒娇的时候 🥺</button>
+                <button onclick="answerQ5('C')">C. 全部都是！💗</button>
+
+                <p id="q5-result"></p>
+            </div>
+
+
+            <!-- BONUS STITCH QUESTION -->
+            <div class="quiz-card" id="stitch-question" hidden>
+                <div class="stitch-photo">
+                    <img src="images/stitch.png" alt="Stitch">
+                </div>
+
+                <h2>Bonus Question!</h2>
+
+                <h2>如果男朋友变成史迪奇，你还爱我吗？</h2>
+
+                <button onclick="answerStitch('A')">
+                    A. 当然爱！💙
+                </button>
+
+                <button onclick="answerStitch('B')">
+                    B. 变成史迪奇也要抱抱！🥰
+                </button>
+
+                <button onclick="answerStitch('C')">
+                    C. 不要！我要原本的男朋友！🤣
+                </button>
+
+                <p id="stitch-result"></p>
+            </div>
+
+
+            <!-- NEXT PAGE -->
+
+            
+            <!-- FINAL LOVE SCORE -->
+
+            <div id="love-score" class="love-score" hidden>
+
+                <h2>💕 Bubu's Love Result 💕</h2>
+
+                <div class="score-number">
+                    <span id="score-count">0</span>%
+                </div>
+
+                <div class="score-bar">
+                    <div id="score-progress"></div>
+                </div>
+
+                <h3 id="score-message">
+                    💗 100% 完美配对！你是我的唯一！💗
+                </h3>
+
+                <p>
+                    恭喜你, bubu!
+                    <br>
+                    你获得了男朋友一辈子满满的爱！💕
+                </p>
+
+                <div class="score-decoration">
+                    💗 🌷 🧸 💗
+                </div>
+
+                <button onclick="nextPage('memory')">
+                    Unlock Our Memories ➜
+                </button>
+
+            </div>
+
 
         </section>
+
 
 
         <!-- 03 OUR MEMORIES -->

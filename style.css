@@ -532,3 +532,209 @@ button:active {
 .letter-popup {
     animation: letterPop 0.4s ease;
 }
+
+
+
+/* =================================
+   LOVE QUIZ DESIGN
+================================= */
+
+.quiz-card {
+    background: rgba(255, 255, 255, 0.65);
+    border: 2px dashed #f3a0bf;
+    border-radius: 22px;
+
+    padding: 20px 15px;
+    margin: 25px 0;
+
+    box-shadow: 0 5px 15px rgba(220, 120, 160, 0.12);
+}
+
+.quiz-card h2 {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+
+/* Wrong Answer Button */
+
+.quiz-wrong-btn {
+    background: linear-gradient(135deg, #c9a6ed, #ad86db);
+    box-shadow: 0 6px 0 #9872c6;
+    transform-origin: center;
+}
+
+
+/* First Shrink */
+
+.shrink-once {
+    animation: shrinkOnce 0.5s forwards;
+}
+
+@keyframes shrinkOnce {
+    to {
+        transform: scale(0.7);
+        opacity: 0.8;
+    }
+}
+
+
+/* Second Shrink */
+
+.shrink-twice {
+    animation: shrinkTwice 0.7s forwards;
+}
+
+@keyframes shrinkTwice {
+    to {
+        transform: scale(0.4);
+        opacity: 0.5;
+    }
+}
+
+
+/* Disappear */
+
+.disappear-btn {
+    animation: disappearButton 1s forwards !important;
+    pointer-events: none;
+}
+
+@keyframes disappearButton {
+    to {
+        transform: scale(0);
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+
+/* Quiz Result */
+
+#quiz-result,
+#love-result {
+    color: #d65f91;
+    font-weight: bold;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+
+/* Smooth Question Reveal */
+
+#love-question:not([hidden]) {
+    animation: fadeIn 0.7s ease;
+}
+
+
+
+/* Quiz Answer Animation */
+
+.quiz-card button:disabled {
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
+}
+
+.quiz-card button {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.quiz-card p {
+    color: #d65f91;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* New Question Entrance */
+
+.quiz-card:not([hidden]) {
+    animation: fadeIn 0.6s ease;
+}
+
+.stitch-photo {
+    width: 100%;
+    max-width: 280px;
+    margin: 15px auto;
+}
+
+.stitch-photo img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 20px;
+}
+
+
+
+/* =================================
+   LOVE SCORE DESIGN
+================================= */
+
+.love-score {
+    background: linear-gradient(
+        145deg,
+        #fff0f6,
+        #ffe0ed
+    );
+
+    border: 3px solid white;
+    border-radius: 28px;
+
+    padding: 30px 20px;
+    margin: 30px 0;
+
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(220, 120, 160, 0.2);
+
+    animation: letterPop 0.6s ease;
+}
+
+.score-number {
+    font-size: 65px;
+    font-weight: 900;
+    color: #e879a4;
+
+    margin: 20px 0;
+}
+
+.score-bar {
+    width: 100%;
+    height: 16px;
+
+    background: #f8cddd;
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+#score-progress {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #f58db5,
+        #e64f91
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.05s linear;
+}
+
+#score-message {
+    color: #d65f91;
+    margin: 25px 0 10px;
+}
+
+.love-score p {
+    line-height: 1.8;
+    color: #a65c7c;
+}
+
+.score-decoration {
+    font-size: 28px;
+    margin: 20px 0;
+}
