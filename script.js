@@ -174,6 +174,7 @@ function nextPage(pageId) {
 
 // Question 1: Who is the cutest?
 
+
 let notMeCount = 0;
 
 function quizAnswer(answer) {
@@ -200,15 +201,14 @@ function quizAnswer(answer) {
         if (notMeCount === 1) {
 
             result.innerHTML =
-                "蛤？😳 你确定吗？<br>" +
-                "再选一次哦！我给你重新考虑的机会！🤣";
+                "蛤？你确定吗？🥺<br>再选一次哦！";
 
             wrongBtn.innerHTML = "真的不是我？🥺";
 
         } else {
 
             result.innerHTML =
-                "看来你需要男朋友提醒一下了！😤💗";
+                "不可以选这个！再想清楚一点！😤💗";
 
             wrongBtn.classList.add("disappear-btn");
 
@@ -217,9 +217,7 @@ function quizAnswer(answer) {
                 wrongBtn.style.display = "none";
 
                 result.innerHTML =
-                    "哼！不可以选这个！正确答案只有 A！😘";
-
-                loveQuestion.hidden = false;
+                    "哼！这个选项已经被我没收了！正确答案只有 A！😘";
 
             }, 1000);
 
@@ -230,7 +228,9 @@ function quizAnswer(answer) {
 }
 
 
+
 // Question 2: Do you love me?
+
 
 let noLoveCount = 0;
 
@@ -242,11 +242,12 @@ function loveAnswer(answer) {
     if (answer === "yes") {
 
         result.innerHTML =
-            "我也超爱你！MUA MUA MUA！💋💗";
+            "答对了！我也超爱你！MUA MUA！💋💗";
 
         noLoveBtn.style.display = "none";
 
         createHearts();
+
         showQuizQuestion("love-q3");
 
     } else {
@@ -256,14 +257,14 @@ function loveAnswer(answer) {
         if (noLoveCount === 1) {
 
             result.innerHTML =
-                "不可以不爱我！！！😭💔<br>再认真考虑一次！";
+                "不可以不爱我！！！😭💔<br>你确定吗？再选一次！";
 
             noLoveBtn.classList.add("shrink-once");
 
         } else if (noLoveCount === 2) {
 
             result.innerHTML =
-                "不行！不接受这个答案！😤";
+                "不行！不接受这个答案！😤<br>你真的不爱我吗？";
 
             noLoveBtn.classList.remove("shrink-once");
             noLoveBtn.classList.add("shrink-twice");
@@ -271,7 +272,7 @@ function loveAnswer(answer) {
         } else {
 
             result.innerHTML =
-                "哼！这个选项已经被我没收了！🤣❤️";
+                "这个选项已经被男朋友没收了！🤣❤️";
 
             noLoveBtn.classList.add("disappear-btn");
 
@@ -280,9 +281,7 @@ function loveAnswer(answer) {
                 noLoveBtn.style.display = "none";
 
                 result.innerHTML =
-                    "现在只剩下一个答案了：当然爱你！😘";
-
-                showQuizQuestion("love-q3");
+                    "不可以逃避！请重新选择正确答案！😘";
 
             }, 1000);
 
@@ -291,6 +290,7 @@ function loveAnswer(answer) {
     }
 
 }
+
 
 
 
