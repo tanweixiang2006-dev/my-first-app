@@ -140,30 +140,34 @@ function closeLetterOutside(event) {
 }
 
 
-
 // 2. Page Navigation
 
 function nextPage(pageId) {
 
     const pages = document.querySelectorAll(".page");
+    const targetPage = document.getElementById(pageId);
 
+    // 检查目标页面是否存在
+    if (!targetPage) {
+        console.error("Page not found:", pageId);
+        return;
+    }
+
+    // 隐藏所有页面
     pages.forEach(page => {
         page.classList.remove("active");
     });
 
-    const nextPage = document.getElementById(pageId);
+    // 显示目标页面
+    targetPage.classList.add("active");
 
-    if (nextPage) {
-        nextPage.classList.add("active");
-    }
-
+    // 回到页面顶部
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
 
 }
-
 
 // 3. Love Quiz
 
@@ -631,3 +635,76 @@ function showLoveScore() {
 
 }
 
+
+/* =====================================
+   AIRPLANE MEMORY TRANSITION
+===================================== */
+
+let memoryStarted = false;
+
+function startMemoryJourney() {
+
+    if (memoryStarted) return;
+
+    memoryStarted = true;
+
+    const cover = document.getElementById("memory-cover");
+    const flight = document.getElementById("memory-flight");
+    const gallery = document.getElementById("memory-gallery");
+    const button = document.getElementById("more-memory-btn");
+
+    button.disabled = true;
+
+    // Hide first memory cover
+    cover.style.display = "none";
+
+    // Start airplane animation
+    flight.classList.add("flying");
+
+    // After airplane flies, reveal photo gallery
+    setTimeout(() => {
+
+        flight.classList.remove("flying");
+        flight.style.display = "none";
+
+        gallery.hidden = false;
+        gallery.classList.add("reveal");
+
+        // Scroll to the photo gallery
+        gallery.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 2200);
+
+}
+
+/* BACKGROUND MUSIC */
+
+const bgMusic = document.getElementById("bg-music");
+
+let musicPlaying = false;
+
+function toggleMusic() {
+
+    const musicButton = document.getElementById("music-toggle");
+
+    if (!musicPlaying) {
+
+        bgMusic.play().then(() => {
+            musicPlaying = true;
+            musicButton.innerHTML = "🔊";
+        }).catch(error => {
+            console.log("Music playback failed:", error);
+        });
+
+    } else {
+
+        bgMusic.pause();
+        musicPlaying = false;
+        musicButton.innerHTML = "🎵";
+
+    }
+
+}

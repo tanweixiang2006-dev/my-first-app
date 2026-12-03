@@ -738,3 +738,267 @@ button:active {
     font-size: 28px;
     margin: 20px 0;
 }
+
+
+/* =====================================
+   MEMORY AIRPLANE JOURNEY
+===================================== */
+
+#memory .memory-cover,
+#memory .memory-gallery {
+    text-align: center;
+}
+
+#memory .memory-cover-photo {
+    width: 75%;
+    max-width: 280px;
+    margin: 25px auto;
+    padding: 9px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 7px 18px rgba(200, 110, 150, 0.2);
+    transform: rotate(-3deg);
+}
+
+#memory .memory-cover-photo img {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+}
+
+
+/* Hide elements */
+
+#memory [hidden] {
+    display: none !important;
+}
+
+
+/* AIRPLANE */
+
+#memory-flight {
+    display: none;
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+    margin: 25px 0;
+}
+
+#memory-flight.flying {
+    display: block;
+}
+
+.memory-plane {
+    position: absolute;
+    left: -120px;
+    top: 45px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    animation: planeFly 2.2s ease-in-out forwards;
+}
+
+.plane-icon {
+    font-size: 48px;
+    position: relative;
+    z-index: 2;
+}
+
+.flight-message {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    color: #D8759B;
+    font-weight: bold;
+    animation: flightText 1s ease-in-out infinite alternate;
+}
+
+@keyframes planeFly {
+    0% {
+        left: -120px;
+        transform: translateY(10px) rotate(-5deg);
+    }
+
+    40% {
+        transform: translateY(-15px) rotate(3deg);
+    }
+
+    70% {
+        transform: translateY(8px) rotate(-3deg);
+    }
+
+    100% {
+        left: calc(100% + 100px);
+        transform: translateY(-5px) rotate(3deg);
+    }
+}
+
+@keyframes flightText {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+
+/* SECOND PAGE REVEAL */
+
+.memory-gallery.reveal {
+    animation: memoryReveal 1.2s ease forwards;
+}
+
+@keyframes memoryReveal {
+    from {
+        opacity: 0;
+        transform: translateY(70px) scaleY(0.7);
+        clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+
+/* 3 x 3 GRID */
+
+.memory-nine-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 440px;
+    margin: 25px auto;
+    padding: 10px;
+    box-sizing: border-box;
+    background: #FFEAF2;
+    border: 3px solid white;
+    border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(200, 110, 150, 0.16);
+}
+
+
+/* PHOTO TILES */
+
+.memory-tile {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    overflow: hidden;
+    background: #F8D5E4;
+    border: 3px solid white;
+    border-radius: 10px;
+    box-shadow: 0 3px 7px rgba(150, 80, 110, 0.12);
+    animation: photoPop 0.6s ease both;
+}
+
+.memory-tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.memory-tile:active img {
+    transform: scale(1.08);
+}
+
+@keyframes photoPop {
+    from {
+        opacity: 0;
+        transform: scale(0.7) rotate(-5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+
+/* CENTER CAKE */
+
+.memory-cake {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 3px;
+
+    background: linear-gradient(145deg, #FFF6D9, #FFDDEB);
+    border: 3px dashed #F2A0BF;
+    border-radius: 13px;
+
+    animation: cakePop 0.8s ease both;
+}
+
+.cake-icon {
+    font-size: clamp(30px, 9vw, 48px);
+    animation: cakeBounce 1.5s ease-in-out infinite;
+}
+
+.memory-cake h3 {
+    font-size: clamp(9px, 2.8vw, 14px);
+    color: #D65F91;
+    margin: 1px 0;
+}
+
+.memory-cake p {
+    font-size: clamp(8px, 2.5vw, 12px);
+    color: #D65F91;
+    font-weight: bold;
+    margin: 3px 0;
+}
+
+@keyframes cakePop {
+    from {
+        opacity: 0;
+        transform: scale(0.3) rotate(20deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes cakeBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.memory-footer {
+    color: #D8759B;
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+
+.music-button {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+
+    width: 48px;
+    height: 48px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    background: #FFE0EC;
+    color: #D65F91;
+
+    font-size: 22px;
+
+    box-shadow: 0 4px 12px rgba(200, 100, 140, 0.2);
+
+    cursor: pointer;
+    z-index: 9999;
+}

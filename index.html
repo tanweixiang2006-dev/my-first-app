@@ -235,37 +235,117 @@
         <!-- 03 OUR MEMORIES -->
         <section id="memory" class="page">
 
-            <div class="decoration">📸 💗 🌷</div>
+            <!-- FIRST MEMORY PAGE -->
+            <div id="memory-cover" class="memory-cover">
 
-            <h1>Our Memories</h1>
+                <div class="decoration">✈️ 💗 🌷</div>
 
-            <p>Every moment with you is special.</p>
+                <h1>Our Memories</h1>
 
-            <div class="photo-grid">
+                <p>Every moment with you is special.</p>
 
-                <div class="photo-card">
-                    <img src="images/photo3.jpg"
-                         alt="Our memory 1">
-                    <p>Stupid Girl ❤️</p>
+                <div class="memory-cover-photo">
+                    <img src="images/photo9.jpg" alt="Our memories">
                 </div>
 
-                <div class="photo-card">
-                    <img src="images/photo2.jpg"
-                         alt="Our memory 2">
-                    <p>My favorite person 💗</p>
-                </div>
+                <h2>Our little world ❤️</h2>
 
-                <div class="photo-card">
-                    <img src="images/photo1.jpg"
-                         alt="Our memory 3">
-                    <p>Forever together 🐰</p>
-                </div>
+                <p>Ready to revisit our beautiful moments?</p>
+
+                <button id="more-memory-btn"
+                        onclick="startMemoryJourney()">
+                    More Memories ✈️
+                </button>
 
             </div>
 
-            <button onclick="nextPage('gift')">
-                Next surprise ➜
-            </button>
+
+            <!-- AIRPLANE TRANSITION -->
+            <div id="memory-flight" class="memory-flight">
+
+                <div class="memory-plane">
+                    <div class="plane-icon">✈️</div>
+                </div>
+
+                <p class="flight-message">
+                    Delivering our precious memories... 💗
+                </p>
+
+            </div>
+
+
+            <!-- SECOND MEMORY PAGE -->
+            <div id="memory-gallery" class="memory-gallery" hidden>
+
+                <div class="decoration">🌷 💗 🧸</div>
+
+                <h1>Our Little Memories</h1>
+
+                <p>Eight memories, one special girl.</p>
+
+                <!-- 3 x 3 PHOTO GRID -->
+
+                <div class="memory-nine-grid">
+
+                    <!-- PHOTO 1 -->
+                    <div class="memory-tile">
+                        <img src="images/photo1.jpg" alt="Memory 1">
+                    </div>
+
+                    <!-- PHOTO 2 -->
+                    <div class="memory-tile">
+                        <img src="images/photo2.jpg" alt="Memory 2">
+                    </div>
+
+                    <!-- PHOTO 3 -->
+                    <div class="memory-tile">
+                        <img src="images/photo3.jpg" alt="Memory 3">
+                    </div>
+
+                    <!-- PHOTO 4 -->
+                    <div class="memory-tile">
+                        <img src="images/photo4.jpg" alt="Memory 4">
+                    </div>
+
+                    <!-- CENTER BIRTHDAY CAKE -->
+                    <div class="memory-cake">
+                        <div class="cake-icon">🎂</div>
+                        <h3>Happy</h3>
+                        <h3>Birthday</h3>
+                        <h3>BUBU 💗</h3>
+                    </div>
+
+                    <!-- PHOTO 5 -->
+                    <div class="memory-tile">
+                        <img src="images/photo5.jpg" alt="Memory 5">
+                    </div>
+
+                    <!-- PHOTO 6 -->
+                    <div class="memory-tile">
+                        <img src="images/photo6.jpg" alt="Memory 6">
+                    </div>
+
+                    <!-- PHOTO 7 -->
+                    <div class="memory-tile">
+                        <img src="images/photo7.jpg" alt="Memory 7">
+                    </div>
+
+                    <!-- PHOTO 8 -->
+                    <div class="memory-tile">
+                        <img src="images/photo8.jpg" alt="Memory 8">
+                    </div>
+
+                </div>
+
+                <p class="memory-footer">
+                    ♡ 8 precious moments, one lifetime of love ♡
+                </p>
+
+                <button onclick="nextPage('gift')">
+                    Next surprise ➜ 💝
+                </button>
+
+            </div>
 
         </section>
 
@@ -345,6 +425,18 @@
         </section>
 
     </main>
+
+    <!-- BACKGROUND MUSIC -->
+
+    <audio id="bg-music" loop>
+        <source src="music/birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-toggle"
+            class="music-button"
+            onclick="toggleMusic()">
+        🎵
+    </button>
 
 </body>
 </html>
